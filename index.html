@@ -9,72 +9,72 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #002b5b;
-            --accent: #ffb400;
+            --primary: #000000;     /* Tiefes Schwarz – elegant und luxuriös */
+            --accent: #d4af37;      /* Edles Gold – premium und vertrauenswürdig */
             --text: #ffffff;
-            --light: #f8f9fa;
-            --dark: #121212;
-            --gray: #e9ecef;
+            --light: #121212;       /* Dunkles Grau/Schwarz für Hintergrund */
+            --dark: #000000;
+            --gray: #1e1e1e;
+            --card-bg: #1a1a1a;     /* Etwas helleres Schwarz für Karten */
         }
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: 'Roboto', sans-serif; background: var(--light); color: #333; line-height: 1.7; overflow-x: hidden; }
-        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary); }
+        body { margin: 0; font-family: 'Roboto', sans-serif; background: var(--light); color: #e0e0e0; line-height: 1.7; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--accent); }
         #welcome-page {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100vh;
-            background: linear-gradient(rgba(0,43,91,0.92), rgba(0,43,91,0.92)), url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background: linear-gradient(rgba(0,0,0,0.92), rgba(0,0,0,0.92)), url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
             background-size: cover; background-position: center;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             text-align: center; color: var(--text); z-index: 9999;
-            transition: opacity 1.5s ease-out, visibility 1.5s;
+            transition: opacity 1.5s ease-out, visibility: 1.5s;
         }
-        #welcome-page h1 { font-size: 5em; margin: 0; }
+        #welcome-page h1 { font-size: 5em; margin: 0; color: var(--accent); text-shadow: 0 0 20px rgba(212,175,55,0.5); }
         #welcome-page p { font-size: 1.8em; max-width: 800px; margin: 20px 0 40px; }
-        #welcome-page .btn { padding: 18px 50px; font-size: 1.5em; }
-        header { background: var(--primary); color: var(--text); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        #welcome-page .btn { padding: 18px 50px; font-size: 1.5em; background: var(--accent); color: var(--primary); }
+        header { background: var(--primary); color: var(--text); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(212,175,55,0.2); }
         nav { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
-        .logo { font-size: 1.8em; font-weight: bold; }
+        .logo { font-size: 1.8em; font-weight: bold; color: var(--accent); }
         nav ul { list-style: none; display: flex; gap: 35px; margin: 0; padding: 0; }
         nav a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.3s; cursor: pointer; }
         nav a:hover { color: var(--accent); }
-        .hero { background: linear-gradient(rgba(0,43,91,0.85), rgba(0,43,91,0.85)), url('https://images.unsplash.com/photo-1621504450181-5d356f61d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; text-align: center; padding: 180px 20px 120px; color: var(--text); }
-        .hero h1 { font-size: 4em; margin: 0 0 20px; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1621504450181-5d356f61d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; text-align: center; padding: 180px 20px 120px; color: var(--text); }
+        .hero h1 { font-size: 4em; margin: 0 0 20px; color: var(--accent); }
         .hero p { font-size: 1.6em; max-width: 800px; margin: 0 auto 30px; }
         .btn { background: var(--accent); color: var(--primary); padding: 16px 36px; border: none; border-radius: 6px; font-size: 1.2em; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
-        .btn:hover { background: #ffcb2e; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255,180,0,0.3); }
+        .btn:hover { background: #e6c244; transform: translateY(-3px); box-shadow: 0 8px 30px rgba(212,175,55,0.4); }
         section { max-width: 1300px; margin: 100px auto; padding: 0 30px; }
-        h2 { text-align: center; font-size: 2.8em; margin-bottom: 50px; }
+        h2 { text-align: center; font-size: 2.8em; margin-bottom: 50px; color: var(--accent); }
         .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
-        .plan { background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; padding: 50px 30px; position: relative; transition: all 0.4s; }
-        .plan:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .plan { background: var(--card-bg); border-radius: 12px; box-shadow: 0 10px 30px rgba(212,175,55,0.1); text-align: center; padding: 50px 30px; position: relative; transition: all 0.4s; color: #e0e0e0; }
+        .plan:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(212,175,55,0.2); }
         .plan.recommended { border: 4px solid var(--accent); }
         .plan.recommended::before { content: "BELIEBT"; background: var(--accent); color: var(--primary); padding: 12px 30px; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); border-radius: 6px; font-weight: bold; font-size: 0.9em; }
-        .plan h3 { font-size: 2.2em; margin-bottom: 20px; }
+        .plan h3 { font-size: 2.2em; margin-bottom: 20px; color: var(--accent); }
         .plan .price { font-size: 4em; font-weight: bold; color: var(--accent); margin: 25px 0; }
-        .form-section { max-width: 900px; margin: 100px auto; padding: 50px; background: white; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
-        #selected-plan { text-align: center; font-size: 1.4em; font-weight: bold; color: var(--primary); margin-bottom: 40px; padding: 20px; background: #f0f4ff; border-radius: 8px; }
+        .form-section { max-width: 900px; margin: 100px auto; padding: 50px; background: var(--card-bg); border-radius: 12px; box-shadow: 0 15px 40px rgba(212,175,55,0.1); color: #e0e0e0; }
+        #selected-plan { text-align: center; font-size: 1.4em; font-weight: bold; color: var(--accent); margin-bottom: 40px; padding: 20px; background: rgba(212,175,55,0.1); border-radius: 8px; }
         form { display: grid; gap: 25px; }
-        label { font-weight: 600; color: var(--primary); }
-        input, select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 6px; font-size: 1.1em; }
-        .submit-btn { background: var(--accent); color: var(--primary); padding: 18px; font-size: 1.3em; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s; }
-        .submit-btn:hover { background: #ffcb2e; transform: translateY(-3px); }
+        label { font-weight: 600; color: var(--accent); }
+        input, select { width: 100%; padding: 15px; background: #2a2a2a; border: 1px solid #444; border-radius: 6px; font-size: 1.1em; color: white; }
+        .submit-btn { background: var(--accent); color: var(--primary); padding: 18px; font-size: 1.3em; }
+        .submit-btn:hover { background: #e6c244; }
         .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
-        .feature { text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        .feature { text-align: center; padding: 30px; background: var(--card-bg); border-radius: 10px; box-shadow: 0 8px 25px rgba(212,175,55,0.1); color: #e0e0e0; }
         .feature i { font-size: 3em; color: var(--accent); margin-bottom: 20px; }
         .testimonials { background: var(--primary); color: var(--text); padding: 80px 30px; }
         .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; max-width: 1300px; margin: 0 auto; }
-        .testimonial { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 10px; font-style: italic; }
-        .testimonial strong { display: block; margin-top: 15px; font-style: normal; }
-        .withdrawal-popup { background: linear-gradient(135deg, #004080, #0066cc); color: white; padding: 30px; text-align: center; margin: 80px auto; max-width: 1300px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-        .withdrawal-popup h3 { font-size: 2.5em; margin: 0 0 20px; }
+        .testimonial { background: rgba(212,175,55,0.1); padding: 30px; border-radius: 10px; font-style: italic; }
+        .testimonial strong { display: block; margin-top: 15px; font-style: normal; color: var(--accent); }
+        .withdrawal-popup { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); color: white; padding: 30px; text-align: center; margin: 80px auto; max-width: 1300px; border-radius: 12px; box-shadow: 0 10px 30px rgba(212,175,55,0.2); border: 1px solid var(--accent); }
+        .withdrawal-popup h3 { font-size: 2.5em; margin: 0 0 20px; color: var(--accent); }
         .withdrawal-popup p { font-size: 1.3em; margin: 0; }
         .withdrawal-amount { font-size: 3.5em; font-weight: bold; color: var(--accent); margin: 15px 0; }
         .trust-badges { text-align: center; margin: 50px 0; }
-        .trust-badges img { height: 70px; margin: 0 25px; filter: grayscale(80%); transition: filter 0.3s; }
-        .trust-badges img:hover { filter: grayscale(0%); }
-        footer { background: var(--dark); color: #aaa; padding: 60px 30px 30px; text-align: center; }
+        .trust-badges img { height: 70px; margin: 0 25px; filter: brightness(1.5); }
+        footer { background: var(--dark); color: #888; padding: 60px 30px 30px; text-align: center; }
         .footer-links { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; flex-wrap: wrap; }
-        .footer-links a { color: #aaa; text-decoration: none; transition: color 0.3s; }
+        .footer-links a { color: #888; text-decoration: none; transition: color 0.3s; }
         .footer-links a:hover { color: var(--accent); }
         #live-chat-btn {
             position: fixed;
@@ -89,26 +89,25 @@
             align-items: center;
             justify-content: center;
             font-size: 1.8em;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 20px rgba(212,175,55,0.4);
             cursor: pointer;
             z-index: 1001;
             transition: all 0.3s;
         }
-        #live-chat-btn:hover { transform: scale(1.1); }
-        .dashboard { max-width: 900px; margin: 100px auto; padding: 50px; background: white; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); text-align: center; }
+        #live-chat-btn:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(212,175,55,0.6); }
+        .dashboard { max-width: 900px; margin: 100px auto; padding: 50px; background: var(--card-bg); border-radius: 12px; box-shadow: 0 15px 40px rgba(212,175,55,0.1); text-align: center; color: #e0e0e0; }
         .balance { font-size: 4em; font-weight: bold; color: var(--accent); margin: 30px 0; }
-        .btc-address { background: #f0f0f0; padding: 20px; border-radius: 8px; word-break: break-all; font-family: monospace; margin-top: 30px; }
+        .btc-address { background: #2a2a2a; padding: 20px; border-radius: 8px; word-break: break-all; font-family: monospace; margin-top: 30px; }
         .hidden { display: none; }
         #auth-modal {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.9);
             display: flex; align-items: center; justify-content: center;
             z-index: 2000;
         }
         #auth-modal .modal-content {
-            background: white; padding: 40px; border-radius: 12px; max-width: 500px; width: 90%;
-        }
+            background: var(--card-bg); padding: 40px; border-radius: 12px; max-width: 500px; width: 90%; border: 1px solid var(--accent); }
         @media (max-width: 768px) {
             #welcome-page h1 { font-size: 3.5em; }
             .hero h1 { font-size: 2.8em; }
@@ -279,14 +278,13 @@
                 <button type="submit" class="submit-btn">Konto erstellen & Investition starten</button>
             </form>
 
-            <p style="text-align:center; margin-top:30px; font-size:0.95em; color:#555;">
+            <p style="text-align:center; margin-top:30px; font-size:0.95em; color:#888;">
                 Nach der Registrierung erhalten Sie eine Bestätigung per E-Mail. Zahlen Sie über Bitcoin an die folgende Adresse ein:<br>
                 <strong class="btc-address">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</strong><br>
                 <small>(Ersetzen Sie diese durch Ihre echte BTC-Wallet-Adresse!)</small>
             </p>
         </section>
 
-        <!-- Dashboard (wird nur nach Login sichtbar) -->
         <section id="dashboard" class="dashboard hidden">
             <h2>Ihr persönliches Dashboard</h2>
             <p>Willkommen zurück, <span id="user-email"></span>!</p>
@@ -300,7 +298,7 @@
                 bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh<br>
                 <small>(Ersetzen Sie durch Ihre echte Adresse!)</small>
             </div>
-            <button class="btn" onclick="alert('Auszahlungsanfrage wurde gesendet! Wir kontaktieren Sie bald.')">Auszahlung anfordern</button>
+            <button class="btn" onclick="alert('Auszahlungsanfrage wurde gesendet!')">Auszahlung anfordern</button>
         </section>
 
         <footer>
@@ -335,7 +333,7 @@
                     <input type="email" id="auth-email" required>
                     <label>Passwort</label>
                     <input type="password" id="auth-password" required>
-                    <button type="submit" class="btn" style="width:100%; margin-top:20px;">Einloggen</button>
+                    <button type="submit" class="btn" style="width:100%; margin-top:20px;">Einloggen / Registrieren</button>
                 </form>
                 <p style="text-align:center; margin-top:20px;">
                     Noch kein Konto? <a id="switch-to-signup" style="color:var(--accent); cursor:pointer;">Registrieren</a>
@@ -347,10 +345,9 @@
         </div>
     </div>
 
-    <!-- Firebase SDKs -->
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-      import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+      import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
       import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
       const firebaseConfig = {
@@ -366,9 +363,8 @@
       const auth = getAuth(app);
       const db = getFirestore(app);
 
-      // Auth State
       onAuthStateChanged(auth, async (user) => {
-        if (user) {
+        if (user && user.emailVerified) {
           document.getElementById('auth-link').classList.add('hidden');
           document.getElementById('dashboard-link').classList.remove('hidden');
           document.getElementById('logout-link').classList.remove('hidden');
@@ -393,35 +389,47 @@
         }
       });
 
-      // Modal Controls
       document.getElementById('auth-link').onclick = () => document.getElementById('auth-modal').classList.remove('hidden');
+
       document.getElementById('switch-to-signup').onclick = () => {
         document.getElementById('auth-title').textContent = 'Registrieren';
         document.getElementById('switch-to-signup').style.display = 'none';
         document.getElementById('switch-to-login').style.display = 'block';
       };
+
       document.getElementById('switch-to-login').onclick = () => {
         document.getElementById('auth-title').textContent = 'Anmelden';
         document.getElementById('switch-to-signup').style.display = 'block';
         document.getElementById('switch-to-login').style.display = 'none';
       };
 
-      // Auth Form
       document.getElementById('auth-form').onsubmit = async (e) => {
         e.preventDefault();
-        const email = document.getElementById('auth-email').value;
+        const email = document.getElementById('auth-email').value.trim();
         const password = document.getElementById('auth-password').value;
         const isSignup = document.getElementById('auth-title').textContent === 'Registrieren';
 
         try {
+          let userCredential;
           if (isSignup) {
-            const cred = await createUserWithEmailAndPassword(auth, email, password);
-            await setDoc(doc(db, "users", cred.user.uid), {
-              email, balance: 0, invested: 0, plan: "Keiner", earnings: 0, createdAt: new Date()
+            userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            await sendEmailVerification(userCredential.user);
+            await setDoc(doc(db, "users", userCredential.user.uid), {
+              email,
+              balance: 0,
+              invested: 0,
+              plan: "Keiner",
+              earnings: 0,
+              createdAt: new Date(),
+              emailVerified: false
             });
-            alert('Konto erfolgreich erstellt!');
+            alert('Registrierung erfolgreich! Bitte überprüfen Sie Ihre E-Mail für den Verifizierungslink.');
           } else {
-            await signInWithEmailAndPassword(auth, email, password);
+            userCredential = await signInWithEmailAndPassword(auth, email, password);
+            if (!userCredential.user.emailVerified) {
+              await sendEmailVerification(userCredential.user);
+              alert('Bitte verifizieren Sie Ihre E-Mail. Neuer Link gesendet.');
+            }
           }
           document.getElementById('auth-modal').classList.add('hidden');
         } catch (err) {
@@ -431,7 +439,6 @@
 
       window.logout = () => signOut(auth);
 
-      // Welcome & Plan Selection
       function enterSite() {
         document.getElementById('welcome-page').style.opacity = '0';
         document.getElementById('welcome-page').style.visibility = 'hidden';
@@ -439,7 +446,6 @@
       }
       setTimeout(enterSite, 5000);
 
-      // Plan from URL
       function getPlanFromURL() {
         if (location.hash.includes('registration')) {
           const params = new URLSearchParams(location.hash.split('?')[1]);
@@ -451,10 +457,12 @@
       }
       getPlanFromURL();
 
-      // Smooth scroll
       document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = (e) => {
         e.preventDefault();
-        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior: 'smooth'});
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({behavior: 'smooth'});
+        history.pushState(null, null, a.getAttribute('href'));
+        getPlanFromURL();
       });
     </script>
 </body>
