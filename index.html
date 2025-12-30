@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsche Bitcoin-Investition - Sichere & Hochrentable Krypto-Plattform</title>
+    <meta name="description" content="Deutsche Bitcoin-Investition ist eine regulierte deutsche Plattform für professionelle Bitcoin- und Kryptowährungs-Investitionen mit attraktiven Renditen.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #002b5b;
+            --accent: #ffb400;
+            --text: #ffffff;
+            --light: #f8f9fa;
+            --dark: #121212;
+            --gray: #e9ecef;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Roboto', sans-serif; background: var(--light); color: #333; line-height: 1.7; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary); }
+        #welcome-page {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(rgba(0,43,91,0.92), rgba(0,43,91,0.92)), url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: var(--text); z-index: 9999;
+            transition: opacity 1.5s ease-out, visibility 1.5s;
+        }
+        #welcome-page h1 { font-size: 5em; margin: 0; }
+        #welcome-page p { font-size: 1.8em; max-width: 800px; margin: 20px 0 40px; }
+        #welcome-page .btn { padding: 18px 50px; font-size: 1.5em; }
+        header { background: var(--primary); color: var(--text); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        nav { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .logo { font-size: 1.8em; font-weight: bold; }
+        nav ul { list-style: none; display: flex; gap: 35px; margin: 0; padding: 0; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.3s; cursor: pointer; }
+        nav a:hover { color: var(--accent); }
+        .hero { background: linear-gradient(rgba(0,43,91,0.85), rgba(0,43,91,0.85)), url('https://images.unsplash.com/photo-1621504450181-5d356f61d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; text-align: center; padding: 180px 20px 120px; color: var(--text); }
+        .hero h1 { font-size: 4em; margin: 0 0 20px; }
+        .hero p { font-size: 1.6em; max-width: 800px; margin: 0 auto 30px; }
+        .btn { background: var(--accent); color: var(--primary); padding: 16px 36px; border: none; border-radius: 6px; font-size: 1.2em; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+        .btn:hover { background: #ffcb2e; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255,180,0,0.3); }
+        section { max-width: 1300px; margin: 100px auto; padding: 0 30px; }
+        h2 { text-align: center; font-size: 2.8em; margin-bottom: 50px; }
+        .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .plan { background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; padding: 50px 30px; position: relative; transition: all 0.4s; }
+        .plan:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .plan.recommended { border: 4px solid var(--accent); }
+        .plan.recommended::before { content: "BELIEBT"; background: var(--accent); color: var(--primary); padding: 12px 30px; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); border-radius: 6px; font-weight: bold; font-size: 0.9em; }
+        .plan h3 { font-size: 2.2em; margin-bottom: 20px; }
+        .plan .price { font-size: 4em; font-weight: bold; color: var(--accent); margin: 25px 0; }
+        .form-section { max-width: 900px; margin: 100px auto; padding: 50px; background: white; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        #selected-plan { text-align: center; font-size: 1.4em; font-weight: bold; color: var(--primary); margin-bottom: 40px; padding: 20px; background: #f0f4ff; border-radius: 8px; }
+        form { display: grid; gap: 25px; }
+        label { font-weight: 600; color: var(--primary); }
+        input, select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 6px; font-size: 1.1em; }
+        .submit-btn { background: var(--accent); color: var(--primary); padding: 18px; font-size: 1.3em; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s; }
+        .submit-btn:hover { background: #ffcb2e; transform: translateY(-3px); }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .feature { text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        .feature i { font-size: 3em; color: var(--accent); margin-bottom: 20px; }
+        .testimonials { background: var(--primary); color: var(--text); padding: 80px 30px; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; max-width: 1300px; margin: 0 auto; }
+        .testimonial { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 10px; font-style: italic; }
+        .testimonial strong { display: block; margin-top: 15px; font-style: normal; }
+        .withdrawal-popup { background: linear-gradient(135deg, #004080, #0066cc); color: white; padding: 30px; text-align: center; margin: 80px auto; max-width: 1300px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .withdrawal-popup h3 { font-size: 2.5em; margin: 0 0 20px; }
+        .withdrawal-popup p { font-size: 1.3em; margin: 0; }
+        .withdrawal-amount { font-size: 3.5em; font-weight: bold; color: var(--accent); margin: 15px 0; }
+        .trust-badges { text-align: center; margin: 50px 0; }
+        .trust-badges img { height: 70px; margin: 0 25px; filter: grayscale(80%); transition: filter 0.3s; }
+        .trust-badges img:hover { filter: grayscale(0%); }
+        footer { background: var(--dark); color: #aaa; padding: 60px 30px 30px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; flex-wrap: wrap; }
+        .footer-links a { color: #aaa; text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent); }
+        #live-chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s;
+        }
+        #live-chat-btn:hover { transform: scale(1.1); }
+        .dashboard { max-width: 900px; margin: 100px auto; padding: 50px; background: white; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); text-align: center; }
+        .balance { font-size: 4em; font-weight: bold; color: var(--accent); margin: 30px 0; }
+        .btc-address { background: #f0f0f0; padding: 20px; border-radius: 8px; word-break: break-all; font-family: monospace; margin-top: 30px; }
+        .hidden { display: none; }
+        #auth-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000;
+        }
+        #auth-modal .modal-content {
+            background: white; padding: 40px; border-radius: 12px; max-width: 500px; width: 90%;
+        }
+        @media (max-width: 768px) {
+            #welcome-page h1 { font-size: 3.5em; }
+            .hero h1 { font-size: 2.8em; }
+            .plans { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome Page -->
+    <div id="welcome-page">
+        <h1>Willkommen bei Deutsche Bitcoin-Investition</h1>
+        <p>Die führende deutsche Plattform für sichere und hochrentable Bitcoin-Investitionen</p>
+        <button class="btn" onclick="enterSite()">Zur Website</button>
+    </div>
+
+    <!-- Main Site -->
+    <div id="main-site" class="hidden">
+        <header>
+            <nav>
+                <div class="logo">Deutsche Bitcoin-Investition</div>
+                <ul>
+                    <li><a href="#home">Startseite</a></li>
+                    <li><a href="#plans">Investitionspläne</a></li>
+                    <li><a href="#about">Über uns</a></li>
+                    <li><a id="auth-link">Anmelden / Registrieren</a></li>
+                    <li><a id="dashboard-link" class="hidden" href="#dashboard">Mein Dashboard</a></li>
+                    <li><a id="logout-link" class="hidden" onclick="logout()">Abmelden</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="home" class="hero">
+            <h1>Deutsche Bitcoin-Investition</h1>
+            <p>Regulierte deutsche Krypto-Plattform | Sichere & attraktive Renditen</p>
+            <a href="#plans" class="btn">Jetzt investieren</a>
+        </section>
+
+        <section id="about">
+            <h2>Über Deutsche Bitcoin-Investition</h2>
+            <p style="text-align:center; max-width:900px; margin:0 auto; font-size:1.2em;">
+                Deutsche Bitcoin-Investition ist eine in Deutschland regulierte Plattform mit jahrelanger Expertise im Kryptobereich. 
+                Wir bieten professionell verwaltete Investitionspläne mit hohen Renditen in kurzer Zeit. 
+                Ihr Vermögen ist durch getrennte Konten und höchste Sicherheitsstandards geschützt.
+            </p>
+
+            <div class="trust-badges">
+                <img src="https://cdn.trustbadge.com/badges/ssl-encrypted.svg" alt="SSL Verschlüsselt">
+                <img src="https://cdn.trustbadge.com/badges/mcafee-secure.svg" alt="McAfee Secure">
+                <img src="https://cdn.trustbadge.com/badges/norton-secured.svg" alt="Norton Secured">
+                <img src="https://cdn.trustbadge.com/badges/comodo-secure.svg" alt="Comodo Secure">
+                <img src="https://cdn.trustbadge.com/badges/payment-trusted.svg" alt="Vertrauenswürdige Zahlungen">
+            </div>
+        </section>
+
+        <section id="plans">
+            <h2>Wählen Sie Ihren Investitionsplan</h2>
+            <div class="plans">
+                <div class="plan">
+                    <h3>Starter</h3>
+                    <div class="price">€4.250</div>
+                    <p>Mindestinvestition: <strong>€500</strong><br>Rendite in 48 Stunden</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Zugang zum Bitcoin-Markt</li>
+                        <li><i class="fas fa-check"></i> Standard-Support</li>
+                        <li><i class="fas fa-check"></i> Verschlüsselte Transaktionen</li>
+                    </ul>
+                    <a href="#registration?plan=Starter&invest=500&earn=4250" class="btn">Starter wählen</a>
+                </div>
+                <div class="plan">
+                    <h3>Advanced</h3>
+                    <div class="price">€6.750</div>
+                    <p>Mindestinvestition: <strong>€1.250</strong><br>Rendite in 48 Stunden</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Erweiterte Analysen</li>
+                        <li><i class="fas fa-check"></i> Priorisierter Support</li>
+                        <li><i class="fas fa-check"></i> Erhöhte Sicherheit</li>
+                    </ul>
+                    <a href="#registration?plan=Advanced&invest=1250&earn=6750" class="btn">Advanced wählen</a>
+                </div>
+                <div class="plan recommended">
+                    <h3>Professional</h3>
+                    <div class="price">€12.500</div>
+                    <p>Mindestinvestition: <strong>€2.350</strong><br>Rendite in 48 Stunden</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Komplettes Toolset</li>
+                        <li><i class="fas fa-check"></i> 24/7 persönlicher Betreuer</li>
+                        <li><i class="fas fa-check"></i> Höchste Sicherheitsstufe</li>
+                    </ul>
+                    <a href="#registration?plan=Professional&invest=2350&earn=12500" class="btn">Professional wählen</a>
+                </div>
+                <div class="plan">
+                    <h3>Premium</h3>
+                    <div class="price">€27.500</div>
+                    <p>Mindestinvestition: <strong>€5.000</strong><br>Rendite in 48 Stunden</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Exklusive Strategien</li>
+                        <li><i class="fas fa-check"></i> Persönlicher Manager</li>
+                        <li><i class="fas fa-check"></i> VIP-Vorteile & priorisierte Auszahlung</li>
+                    </ul>
+                    <a href="#registration?plan=Premium&invest=5000&earn=27500" class="btn">Premium wählen</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Warum Kunden uns vertrauen</h2>
+            <div class="features">
+                <div class="feature"><i class="fas fa-shield-alt"></i><h3>Reguliert & Sicher</h3><p>Kundengelder getrennt bei deutschen Banken verwahrt.</p></div>
+                <div class="feature"><i class="fas fa-chart-line"></i><h3>Professionelle Algorithmen</h3><p>Optimierte Strategien für maximale Rendite.</p></div>
+                <div class="feature"><i class="fas fa-headset"></i><h3>24/7 Deutsch-Support</h3><p>Kompetenter Support auf Deutsch jederzeit.</p></div>
+                <div class="feature"><i class="fas fa-bolt"></i><h3>Blitzschnelle Auszahlungen</h3><p>Geld innerhalb weniger Stunden auf Ihrem Konto.</p></div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2>Kundenbewertungen</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial"><p>"Pünktliche Auszahlung nach genau 48 Stunden. Sehr seriös und zuverlässig!"</p><strong>— Klaus B., Düsseldorf</strong></div>
+                <div class="testimonial"><p>"Der Professional-Plan hat meine Erwartungen übertroffen. Top-Service!"</p><strong>— Sabine H., Stuttgart</strong></div>
+                <div class="testimonial"><p>"Einfache Registrierung, schneller Support und hohe Rendite. Absolut empfehlenswert."</p><strong>— Michael R., Köln</strong></div>
+                <div class="testimonial"><p>"Von Starter auf Premium gewechselt – beste Investitionsentscheidung 2025."</p><strong>— Julia W., Hamburg</strong></div>
+            </div>
+        </section>
+
+        <div class="withdrawal-popup">
+            <h3>Kürzliche erfolgreiche Auszahlung</h3>
+            <p>Kunde aus <strong>Deutschland</strong> hat gerade abgehoben</p>
+            <div class="withdrawal-amount">€21.400</div>
+            <p>Verarbeitet in unter 2 Stunden • 30. Dezember 2025</p>
+        </div>
+
+        <section id="registration" class="form-section">
+            <h2>Sichere Registrierung & Kontoerstellung</h2>
+            <p id="selected-plan">
+                Gewählter Plan: <span id="plan-name">Keiner</span> — Investieren Sie <span id="invest-amount">0</span>€ und erhalten Sie <span id="earn-amount">0</span>€ in 48 Stunden
+            </p>
+
+            <form action="https://formspree.io/f/mnjqwvlj" method="POST">
+                <input type="hidden" name="Gewählter Plan" id="form-plan-name">
+                <input type="hidden" name="Investitionsbetrag" id="form-invest-amount">
+                <input type="hidden" name="Erwartete Rendite" id="form-earn-amount">
+
+                <label>Vollständiger Name</label>
+                <input type="text" name="Name" required placeholder="Ihr vollständiger Name">
+
+                <label>E-Mail-Adresse (wird Ihr Login)</label>
+                <input type="email" name="_replyto" required placeholder="Ihre E-Mail-Adresse">
+
+                <label>Passwort erstellen</label>
+                <input type="password" name="Passwort" required placeholder="Sicheres Passwort">
+
+                <label>Telefonnummer (mit Ländervorwahl)</label>
+                <input type="tel" name="Telefon" required placeholder="+49 176 12345678">
+
+                <label>Wohnsitzland</label>
+                <input type="text" name="Land" required placeholder="z.B. Deutschland">
+
+                <label>Bevorzugte Zahlungsmethode</label>
+                <select name="Zahlungsmethode" required>
+                    <option value="" disabled selected>Methode auswählen</option>
+                    <option value="Bitcoin">Bitcoin (BTC) - Adresse unten</option>
+                    <option value="Ethereum">Ethereum (ETH)</option>
+                    <option value="USDT">USDT (TRC20/ERC20)</option>
+                    <option value="SEPA">SEPA-Überweisung</option>
+                </select>
+
+                <button type="submit" class="submit-btn">Konto erstellen & Investition starten</button>
+            </form>
+
+            <p style="text-align:center; margin-top:30px; font-size:0.95em; color:#555;">
+                Nach der Registrierung erhalten Sie eine Bestätigung per E-Mail. Zahlen Sie über Bitcoin an die folgende Adresse ein:<br>
+                <strong class="btc-address">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</strong><br>
+                <small>(Ersetzen Sie diese durch Ihre echte BTC-Wallet-Adresse!)</small>
+            </p>
+        </section>
+
+        <!-- Dashboard (wird nur nach Login sichtbar) -->
+        <section id="dashboard" class="dashboard hidden">
+            <h2>Ihr persönliches Dashboard</h2>
+            <p>Willkommen zurück, <span id="user-email"></span>!</p>
+            <div class="balance" id="user-balance">€0,00</div>
+            <p>Aktueller Kontostand</p>
+            <p>Investierter Betrag: <span id="user-invested">€0</span></p>
+            <p>Gewählter Plan: <span id="user-plan">Keiner</span></p>
+            <p>Erwartete Rendite: <span id="user-earnings">€0</span></p>
+            <div class="btc-address">
+                Einzahlungsadresse (Bitcoin):<br>
+                bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh<br>
+                <small>(Ersetzen Sie durch Ihre echte Adresse!)</small>
+            </div>
+            <button class="btn" onclick="alert('Auszahlungsanfrage wurde gesendet! Wir kontaktieren Sie bald.')">Auszahlung anfordern</button>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#home">Startseite</a>
+                <a href="#plans">Pläne</a>
+                <a href="#about">Über uns</a>
+                <a href="#dashboard">Mein Konto</a>
+                <a href="#registration">Registrieren</a>
+                <a href="#">AGB</a>
+                <a href="#">Impressum</a>
+            </div>
+            <p>Deutsche Bitcoin-Investition GmbH • Vollständig reguliert in Deutschland • Kundengelder getrennt verwahrt</p>
+            <p class="risk">
+                <strong>Risikohinweis:</strong> Investitionen in Kryptowährungen sind hochspekulativ und können zum Totalverlust des eingesetzten Kapitals führen. 
+                Die frühere Performance ist kein Garant für zukünftige Ergebnisse.
+            </p>
+            <p>© 2025 Deutsche Bitcoin-Investition. Alle Rechte vorbehalten.</p>
+        </footer>
+
+        <!-- AI Support Chat Button -->
+        <div id="live-chat-btn" onclick="window.open('https://x.com/i/grok', '_blank')">
+            <i class="fas fa-robot"></i>
+        </div>
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="hidden">
+            <div class="modal-content">
+                <h2 id="auth-title">Anmelden</h2>
+                <form id="auth-form">
+                    <label>E-Mail</label>
+                    <input type="email" id="auth-email" required>
+                    <label>Passwort</label>
+                    <input type="password" id="auth-password" required>
+                    <button type="submit" class="btn" style="width:100%; margin-top:20px;">Einloggen</button>
+                </form>
+                <p style="text-align:center; margin-top:20px;">
+                    Noch kein Konto? <a id="switch-to-signup" style="color:var(--accent); cursor:pointer;">Registrieren</a>
+                </p>
+                <p style="text-align:center;">
+                    <a id="switch-to-login" class="hidden" style="color:var(--accent); cursor:pointer;">Bereits registriert? Anmelden</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+      import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+      import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBDxdlTY26Emsa1oVdYmqeFzc_CeiByHmo",
+        authDomain: "deutsche-bitcoin-investi-37372.firebaseapp.com",
+        projectId: "deutsche-bitcoin-investi-37372",
+        storageBucket: "deutsche-bitcoin-investi-37372.firebasestorage.app",
+        messagingSenderId: "92178669934",
+        appId: "1:92178669934:web:97bd17518e1c7f76b3e17f"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      // Auth State
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          document.getElementById('auth-link').classList.add('hidden');
+          document.getElementById('dashboard-link').classList.remove('hidden');
+          document.getElementById('logout-link').classList.remove('hidden');
+          document.getElementById('auth-modal').classList.add('hidden');
+
+          const userDoc = await getDoc(doc(db, "users", user.uid));
+          if (userDoc.exists()) {
+            const data = userDoc.data();
+            document.getElementById('user-email').textContent = user.email;
+            document.getElementById('user-balance').textContent = `€${data.balance || 0},00`;
+            document.getElementById('user-invested').textContent = `€${data.invested || 0}`;
+            document.getElementById('user-plan').textContent = data.plan || 'Keiner';
+            document.getElementById('user-earnings').textContent = `€${data.earnings || 0}`;
+          }
+          document.getElementById('dashboard').classList.remove('hidden');
+          document.getElementById('dashboard').scrollIntoView();
+        } else {
+          document.getElementById('auth-link').classList.remove('hidden');
+          document.getElementById('dashboard-link').classList.add('hidden');
+          document.getElementById('logout-link').classList.add('hidden');
+          document.getElementById('dashboard').classList.add('hidden');
+        }
+      });
+
+      // Modal Controls
+      document.getElementById('auth-link').onclick = () => document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('switch-to-signup').onclick = () => {
+        document.getElementById('auth-title').textContent = 'Registrieren';
+        document.getElementById('switch-to-signup').style.display = 'none';
+        document.getElementById('switch-to-login').style.display = 'block';
+      };
+      document.getElementById('switch-to-login').onclick = () => {
+        document.getElementById('auth-title').textContent = 'Anmelden';
+        document.getElementById('switch-to-signup').style.display = 'block';
+        document.getElementById('switch-to-login').style.display = 'none';
+      };
+
+      // Auth Form
+      document.getElementById('auth-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('auth-email').value;
+        const password = document.getElementById('auth-password').value;
+        const isSignup = document.getElementById('auth-title').textContent === 'Registrieren';
+
+        try {
+          if (isSignup) {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            await setDoc(doc(db, "users", cred.user.uid), {
+              email, balance: 0, invested: 0, plan: "Keiner", earnings: 0, createdAt: new Date()
+            });
+            alert('Konto erfolgreich erstellt!');
+          } else {
+            await signInWithEmailAndPassword(auth, email, password);
+          }
+          document.getElementById('auth-modal').classList.add('hidden');
+        } catch (err) {
+          alert('Fehler: ' + err.message);
+        }
+      };
+
+      window.logout = () => signOut(auth);
+
+      // Welcome & Plan Selection
+      function enterSite() {
+        document.getElementById('welcome-page').style.opacity = '0';
+        document.getElementById('welcome-page').style.visibility = 'hidden';
+        document.getElementById('main-site').classList.remove('hidden');
+      }
+      setTimeout(enterSite, 5000);
+
+      // Plan from URL
+      function getPlanFromURL() {
+        if (location.hash.includes('registration')) {
+          const params = new URLSearchParams(location.hash.split('?')[1]);
+          document.getElementById('plan-name').textContent = params.get('plan') || 'Keiner';
+          document.getElementById('invest-amount').textContent = params.get('invest') || '0';
+          document.getElementById('earn-amount').textContent = params.get('earn') || '0';
+          document.getElementById('selected-plan').style.display = 'block';
+        }
+      }
+      getPlanFromURL();
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = (e) => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior: 'smooth'});
+      });
+    </script>
+</body>
+</html>
